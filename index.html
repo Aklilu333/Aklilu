@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aklilu Ayalew Mekonnen</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #fafaf8;
+      --bg2: #f3f2ef;
+      --text: #1a1a18;
+      --text2: #5a5a56;
+      --text3: #9a9a94;
+      --border: rgba(0,0,0,0.1);
+      --border2: rgba(0,0,0,0.18);
+      --accent: #2a5298;
+      --accent-bg: #eef2fb;
+      --accent-text: #1a3a72;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* NAV */
+    nav {
+      border-bottom: 0.5px solid var(--border);
+      padding: 1.4rem 0;
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 100;
+    }
+    nav .inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-name {
+      font-family: 'Lora', serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      color: var(--text2);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      padding: 4rem 0 3rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2.5rem;
+      align-items: start;
+      border-bottom: 0.5px solid var(--border);
+    }
+    .hero-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 0.8rem;
+    }
+    .hero-name {
+      font-family: 'Lora', serif;
+      font-size: 38px;
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 0.6rem;
+      color: var(--text);
+    }
+    .hero-title {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text2);
+      margin-bottom: 1.4rem;
+    }
+    .hero-bio {
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: var(--text2);
+      max-width: 520px;
+    }
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: var(--accent-bg);
+      border: 0.5px solid var(--border2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Lora', serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--accent-text);
+      flex-shrink: 0;
+      margin-top: 0.5rem;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 1.4rem;
+    }
+    .pill {
+      font-size: 12px;
+      padding: 4px 13px;
+      border-radius: 100px;
+      border: 0.5px solid var(--border2);
+      color: var(--text2);
+      background: var(--bg2);
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 2.75rem 0;
+      border-bottom: 0.5px solid var(--border);
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 1.5rem;
+    }
+
+    /* RESEARCH GRID */
+    .research-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .card {
+      background: #fff;
+      border: 0.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+    }
+    .card-icon {
+      font-size: 20px;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+      line-height: 1.4;
+      color: var(--text);
+    }
+    .card-desc {
+      font-size: 12px;
+      color: var(--text2);
+      line-height: 1.65;
+    }
+
+    /* AFFILIATIONS */
+    .affil-list { display: flex; flex-direction: column; gap: 14px; }
+    .affil-item { display: flex; gap: 14px; align-items: flex-start; }
+    .affil-icon {
+      width: 34px; height: 34px;
+      border-radius: 8px;
+      background: var(--bg2);
+      border: 0.5px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; color: var(--text2);
+      flex-shrink: 0;
+    }
+    .affil-name { font-size: 13.5px; font-weight: 500; margin-bottom: 2px; }
+    .affil-role { font-size: 12px; color: var(--text2); }
+
+    /* CONTACT */
+    .contact-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
+      border: 0.5px solid var(--border2);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .contact-btn:hover { background: var(--bg2); }
+
+    /* FOOTER */
+    footer {
+      padding: 1.5rem 0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text3);
+    }
+
+    /* ICONS (simple SVG inline) */
+    .ico { width: 16px; height: 16px; vertical-align: -2px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    @media (max-width: 600px) {
+      .hero { grid-template-columns: 1fr; }
+      .avatar { display: none; }
+      .research-grid { grid-template-columns: 1fr; }
+      .hero-name { font-size: 28px; }
+      nav .inner { flex-direction: column; gap: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="container inner">
+    <a class="nav-name" href="#">Aklilu A. Mekonnen</a>
+    <ul class="nav-links">
+      <li><a href="#research">Research</a></li>
+      <li><a href="#affiliations">Affiliations</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="container">
+
+  <div class="hero">
+    <div>
+      <p class="hero-label">PhD Candidate · Road &amp; Transport Engineering</p>
+      <h1 class="hero-name">Aklilu Ayalew<br>Mekonnen</h1>
+      <p class="hero-title">Highway Engineering &nbsp;·&nbsp; Pavement Performance &nbsp;·&nbsp; Machine Learning</p>
+      <p class="hero-bio">
+        PhD candidate at Bahir Dar University's Institute of Technology, and lecturer in Highway Engineering at Woldia University. His research bridges mechanistic-empirical pavement design with machine learning approaches for performance prediction, with a focus on flexible pavement deterioration modelling under limited field data conditions.
+      </p>
+      <div class="pills">
+        <span class="pill">Pavement Engineering</span>
+        <span class="pill">Machine Learning</span>
+        <span class="pill">Deterioration Modelling</span>
+        <span class="pill">MEPDG</span>
+      </div>
+    </div>
+    <div class="avatar">AM</div>
+  </div>
+
+  <section id="research">
+    <p class="section-label">Research interests</p>
+    <div class="research-grid">
+      <div class="card">
+        <div class="card-icon">
+          <svg class="ico" style="width:20px;height:20px" viewBox="0 0 24 24"><path d="M3 17l4-8 4 4 4-6 4 10"/></svg>
+        </div>
+        <p class="card-title">Mechanistic-empirical pavement design</p>
+        <p class="card-desc">Applying MEPDG frameworks to model structural responses and predict long-term pavement performance.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg class="ico" style="width:20px;height:20px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+        </div>
+        <p class="card-title">Machine learning for pavement prediction</p>
+        <p class="card-desc">Developing ML methods to predict pavement performance where traditional field data is sparse or incomplete.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg class="ico" style="width:20px;height:20px" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16l4-4 4 4 4-4"/></svg>
+        </div>
+        <p class="card-title">Flexible pavement deterioration</p>
+        <p class="card-desc">Modelling progressive deterioration of flexible pavements under varying traffic and environmental conditions.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg class="ico" style="width:20px;height:20px" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
+        </div>
+        <p class="card-title">Limited-data engineering</p>
+        <p class="card-desc">Exploring robust modelling approaches for infrastructure contexts where comprehensive field datasets are scarce.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="affiliations">
+    <p class="section-label">Affiliations</p>
+    <div class="affil-list">
+      <div class="affil-item">
+        <div class="affil-icon">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M9 21V7l3-4 3 4v14M9 12h6"/></svg>
+        </div>
+        <div>
+          <p class="affil-name">Bahir Dar University — Institute of Technology</p>
+          <p class="affil-role">PhD Candidate, Faculty of Civil and Water Resource Engineering · Road &amp; Transport Engineering</p>
+        </div>
+      </div>
+      <div class="affil-item">
+        <div class="affil-icon">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        </div>
+        <div>
+          <p class="affil-name">Woldia University</p>
+          <p class="affil-role">Lecturer, Highway Engineering</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <p class="section-label">Get in touch</p>
+    <div class="contact-row">
+      <a class="contact-btn" href="https://sciprofiles.com/profile/Aklilu" target="_blank">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/></svg>
+        SciProfiles
+      </a>
+      <a class="contact-btn" href="mailto:">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+        Email
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<div class="container">
+  <footer>
+    <span>Bahir Dar, Ethiopia</span>
+    <span>Road &amp; Transport Engineering · 2026</span>
+  </footer>
+</div>
+
+</body>
+</html>
